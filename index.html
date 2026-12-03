@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Araya Haven</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- ADMIN LOGIN -->
+    <section id="loginPage" class="login-page">
+        <div class="login-card">
+            <div class="login-icon">🏊</div>
+            <p class="subtitle">ARAYA HAVEN</p>
+            <h1>Admin Login</h1>
+            <p class="description">Sign in to manage your swimming pool reservations.</p>
+
+            <form id="loginForm">
+                <label>Username</label>
+                <input type="text" id="adminUsername"
+                       placeholder="Enter username" required>
+
+                <label>Password</label>
+                <input type="password" id="adminPassword"
+                       placeholder="Enter password" required>
+
+                <button type="submit" class="primary-btn">
+                    Login to Dashboard
+                </button>
+
+                <p id="loginError" class="error-message"></p>
+            </form>
+
+            <a href="../index.html" class="back-link">
+                ← Back to Customer Website
+            </a>
+        </div>
+    </section>
+
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="dashboardPage" hidden>
+
+        <header class="topbar">
+            <div class="brand">
+                <span>🏊</span>
+                <div>
+                    <h2>Araya Haven</h2>
+                    <small>Administration Panel</small>
+                </div>
+            </div>
+
+            <div class="admin-profile">
+                <span>Administrator</span>
+                <button id="logoutButton" class="logout-btn">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+
+        <main class="dashboard-container">
+
+            <div class="welcome">
+                <div>
+                    <p class="subtitle">ADMINISTRATION</p>
+                    <h1>Dashboard Overview</h1>
+                    <p>Manage your reservations and customer information.</p>
+                </div>
+
+                <button id="refreshButton" class="refresh-btn">
+                    ↻ Refresh Data
+                </button>
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <div class="card-icon">📋</div>
+                    <p>Total Reservations</p>
+                    <h2 id="totalBookings">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">👥</div>
+                    <p>Registered Customers</p>
+                    <h2 id="totalCustomers">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">⏳</div>
+                    <p>Pending Reservations</p>
+                    <h2 id="pendingBookings">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">💰</div>
+                    <p>Confirmed Revenue</p>
+                    <h2 id="totalRevenue">₱0</h2>
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+            <nav class="dashboard-nav">
+                <button class="tab-button active" data-tab="reservations">
+                    Reservations
+                </button>
+
+                <button class="tab-button" data-tab="customers">
+                    Customers
+                </button>
+            </nav>
+
+
+            <!-- RESERVATIONS -->
+            <section id="reservations" class="dashboard-tab">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Reservation Management</h2>
+                        <p>View and manage all customer reservations.</p>
+                    </div>
+                </div>
+
+                <input
+                    type="search"
+                    id="bookingSearch"
+                    class="search-input"
+                    placeholder="Search by name, reference, or email..."
+                >
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Customer</th>
+                                <th>Contact</th>
+                                <th>Package</th>
+                                <th>Date</th>
+                                <th>Guests</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bookingTable">
+                            <tr>
+                                <td colspan="9">No reservations available.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- CUSTOMERS -->
+            <section id="customers" class="dashboard-tab" hidden>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Customer Management</h2>
+                        <p>View information of registered customers.</p>
+                    </div>
+                </div>
+
+                <input
+                    type="search"
+                    id="customerSearch"
+                    class="search-input"
+                    placeholder="Search customer name or email..."
+                >
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer Name</th>
+                                <th>Email Address</th>
+                                <th>Date Registered</th>
+                                <th>Total Bookings</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customerTable">
+                            <tr>
+                                <td colspan="4">No customers available.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <footer>
+                <p>© 2026 Araya Haven | Admin Dashboard</p>
+                <small>Reservation Management System</small>
+            </footer>
+
+        </main>
+    </section>
+
+</body>
+</html>
